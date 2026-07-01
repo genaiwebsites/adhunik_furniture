@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adhunik Furniture — Manufactured For Modern India</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#F7F5F1',
+                        graphite: '#2B2B2B',
+                        slate: '#5E5E5E',
+                        'ind-green': '#1E4E45',
+                        bronze: '#B78B4D',
+                        'bdr': '#D7D4CF',
+                    },
+                    fontFamily: {
+                        display: ['"General Sans"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            background: #F7F5F1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2B2B2B;
+            background: #F7F5F1;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        ::selection {
+            background: #1E4E45;
+            color: #F7F5F1;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F7F5F1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D7D4CF;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B78B4D;
+        }
+
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: #2B2B2B;
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s power2.out, height 0.3s power2.out, background 0.3s;
+        }
+
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(43, 43, 43, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s power3.out, height 0.4s power3.out, border-color 0.3s, background 0.3s;
+        }
+
+        .cursor-dot.hovering {
+            width: 50px;
+            height: 50px;
+            background: rgba(30, 78, 69, 0.1);
+        }
+
+        .cursor-ring.hovering {
+            width: 60px;
+            height: 60px;
+            border-color: #1E4E45;
+        }
+
+        .cursor-dot.cta-hover {
+            width: 60px;
+            height: 60px;
+            background: rgba(183, 139, 77, 0.15);
+        }
+
+        .cursor-ring.cta-hover {
+            width: 70px;
+            height: 70px;
+            border-color: #B78B4D;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .reveal-line {
+            overflow: hidden;
+        }
+
+        .reveal-line>* {
+            transform: translateY(110%);
+        }
+
+        .img-reveal {
+            clip-path: inset(100% 0 0 0);
+        }
+
+        .fade-in {
+            opacity: 0;
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .hero-headline .word {
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .hero-headline .word-inner {
+            display: inline-block;
+            transform: translateY(110%);
+        }
+
+        .process-panel {
+            min-width: 100vw;
+            height: 100vh;
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .magnetic-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.4s, color 0.4s, border-color 0.4s;
+        }
+
+        .magnetic-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #B78B4D;
+            transition: width 0.4s power3.out;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card .cat-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.8s power3.out;
+        }
+
+        .category-card:hover .cat-bg {
+            transform: scale(1.03);
+        }
+
+        #three-canvas {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .divider-line {
+            height: 1px;
+            background: #D7D4CF;
+            transform-origin: left;
+            transform: scaleX(0);
+        }
+
+        .industry-tag {
+            transition: background 0.4s, color 0.4s, border-color 0.4s;
+        }
+
+        .industry-tag:hover {
+            background: #1E4E45;
+            color: #F7F5F1;
+            border-color: #1E4E45;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: #F7F5F1;
+            z-index: 100;
+            transform: translateY(-100%);
+            transition: transform 0.6s power3.out;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 767px) {
+
+            .cursor-dot,
+            .cursor-ring {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        .quote-mark {
+            font-family: 'General Sans', sans-serif;
+            font-size: 120px;
+            line-height: 0.8;
+            color: #D7D4CF;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Navigation -->
+    <nav id="mainNav" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="flex items-center justify-between h-20 md:h-24">
+                <a href="#"
+                    class="font-display font-bold text-lg md:text-xl tracking-tight text-graphite interactive-el">
+                    Adhunik<span class="text-ind-green">.</span>
+                </a>
+                <div class="hidden lg:flex items-center gap-10">
+                    <a href="#manufacturing"
+                        class="nav-link font-body text-sm font-medium text-slate hover:text-graphite transition-colors interactive-el">Manufacturing</a>
+                    <a href="#products"
+                        class="nav-link font-body text-sm font-medium text-slate hover:text-graphite transition-colors interactive-el">Products</a>
+                    <a href="#infrastructure"
+                        class="nav-link font-body text-sm font-medium text-slate hover:text-graphite transition-colors interactive-el">Infrastructure</a>
+                    <a href="#industries"
+                        class="nav-link font-body text-sm font-medium text-slate hover:text-graphite transition-colors interactive-el">Industries</a>
+                    <a href="#contact"
+                        class="nav-link font-body text-sm font-medium text-slate hover:text-graphite transition-colors interactive-el">Contact</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#contact"
+                        class="hidden md:inline-flex magnetic-btn bg-graphite text-ivory font-body text-sm font-medium px-6 py-3 rounded-full interactive-el cta-el">
+                        <span>Partner With Us</span>
+                    </a>
+                    <button id="menuToggle" class="lg:hidden flex flex-col gap-1.5 p-2 interactive-el"
+                        aria-label="Menu">
+                        <span class="block w-6 h-[1.5px] bg-graphite transition-all duration-300 menu-line-1"></span>
+                        <span class="block w-6 h-[1.5px] bg-graphite transition-all duration-300 menu-line-2"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="flex flex-col justify-center h-full px-8">
+            <div class="space-y-6">
+                <a href="#manufacturing"
+                    class="mobile-nav-link block font-display text-4xl font-semibold text-graphite">Manufacturing</a>
+                <a href="#products"
+                    class="mobile-nav-link block font-display text-4xl font-semibold text-graphite">Products</a>
+                <a href="#infrastructure"
+                    class="mobile-nav-link block font-display text-4xl font-semibold text-graphite">Infrastructure</a>
+                <a href="#industries"
+                    class="mobile-nav-link block font-display text-4xl font-semibold text-graphite">Industries</a>
+                <a href="#contact"
+                    class="mobile-nav-link block font-display text-4xl font-semibold text-graphite">Contact</a>
+            </div>
+            <div class="mt-16 pt-8 border-t border-bdr">
+                <a href="#contact"
+                    class="inline-flex magnetic-btn bg-graphite text-ivory font-body text-sm font-medium px-6 py-3 rounded-full interactive-el cta-el">
+                    <span>Partner With Us</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+        <canvas id="three-canvas"></canvas>
+        <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12 w-full pt-32 pb-20">
+            <div class="max-w-3xl lg:max-w-4xl">
+                <div class="mb-6 md:mb-8 fade-in">
+                    <span class="font-body text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-slate">Plastic
+                        Furniture Manufacturer — India</span>
+                </div>
+                <h1
+                    class="hero-headline font-display text-[44px] md:text-[72px] lg:text-[96px] font-semibold leading-[0.95] tracking-tight text-graphite">
+                    <span class="word"><span class="word-inner">Furniture</span></span><br>
+                    <span class="word"><span class="word-inner">Manufactured</span></span><br>
+                    <span class="word"><span class="word-inner">For Modern</span></span>
+                    <span class="word"><span class="word-inner text-ind-green">India.</span></span>
+                </h1>
+                <div class="mt-8 md:mt-10 max-w-xl fade-in">
+                    <p class="font-body text-base md:text-lg text-slate leading-relaxed">
+                        Designed, engineered and delivered at scale through advanced plastic moulding technology. From
+                        raw polymer to finished product — entirely within our manufacturing facility.
+                    </p>
+                </div>
+                <div class="mt-10 md:mt-12 flex flex-wrap gap-4 fade-in">
+                    <a href="#products"
+                        class="magnetic-btn bg-graphite text-ivory font-body text-sm font-medium px-7 py-3.5 rounded-full interactive-el cta-el">
+                        <span>Explore Products</span>
+                    </a>
+                    <a href="#manufacturing"
+                        class="magnetic-btn border border-bdr text-graphite font-body text-sm font-medium px-7 py-3.5 rounded-full hover:border-graphite interactive-el">
+                        <span>Our Manufacturing</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 fade-in">
+            <div class="flex flex-col items-center gap-2">
+                <span class="font-body text-xs uppercase tracking-[0.15em] text-slate">Scroll</span>
+                <div class="w-[1px] h-8 bg-bdr relative overflow-hidden">
+                    <div class="w-full h-1/2 bg-bronze animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Introduction -->
+    <section class="py-24 md:py-32 lg:py-40">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="divider-line mb-16 md:mb-20"></div>
+                <p
+                    class="font-display text-2xl md:text-3xl lg:text-[38px] font-semibold leading-[1.3] tracking-tight text-graphite split-reveal">
+                    Adhunik Furniture operates one of India's advanced plastic furniture manufacturing facilities. Every
+                    product is designed in-house, moulded with precision, and built to perform through years of daily
+                    use.
+                </p>
+                <div class="divider-line mt-16 md:mt-20"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manufacturing Excellence -->
+    <section id="manufacturing" class="py-24 md:py-32 lg:py-40">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div>
+                    <span
+                        class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">Manufacturing
+                        Excellence</span>
+                    <h2
+                        class="mt-6 font-display text-3xl md:text-5xl lg:text-[56px] font-semibold leading-[1] tracking-tight text-graphite split-reveal">
+                        Built at scale.<br>Engineered to last.
+                    </h2>
+                    <p class="mt-8 font-body text-base md:text-lg text-slate leading-relaxed max-w-lg reveal-up">
+                        Our manufacturing facility houses advanced injection moulding machines capable of producing tens
+                        of thousands of furniture pieces every month. Every stage — from raw material handling to final
+                        dispatch — is controlled, measured, and optimized for consistency.
+                    </p>
+                    <div class="mt-10 grid grid-cols-2 gap-6">
+                        <div class="reveal-up">
+                            <div class="font-display text-3xl md:text-4xl font-semibold text-graphite stat-number"
+                                data-target="50000" data-suffix="+">0</div>
+                            <div class="mt-1 font-body text-sm text-slate">Pieces per month</div>
+                        </div>
+                        <div class="reveal-up">
+                            <div class="font-display text-3xl md:text-4xl font-semibold text-graphite stat-number"
+                                data-target="200" data-suffix="+">0</div>
+                            <div class="mt-1 font-body text-sm text-slate">Product variants</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative img-reveal">
+                    <div class="aspect-[4/5] bg-[#E8E5DF] rounded-sm overflow-hidden">
+                        <img src="https://picsum.photos/seed/adhunik-factory-floor/800/1000"
+                            alt="Adhunik Manufacturing Floor" class="w-full h-full object-cover"
+                            style="filter: grayscale(80%) contrast(1.05) brightness(0.85);">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-ind-green text-ivory p-6 md:p-8 rounded-sm scale-in">
+                        <div class="font-display text-2xl md:text-3xl font-semibold">100,000</div>
+                        <div class="font-body text-sm opacity-80 mt-1">sq. ft. manufacturing facility</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manufacturing Process — Horizontal Scroll -->
+    <section class="process-section relative">
+        <div class="process-header max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12 py-16 md:py-24">
+            <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">The
+                Process</span>
+            <h2
+                class="mt-4 font-display text-3xl md:text-5xl font-semibold leading-[1] tracking-tight text-graphite split-reveal">
+                From polymer to product.
+            </h2>
+        </div>
+        <div class="process-track flex">
+            <div class="process-panel flex items-center px-6 md:px-8 lg:px-12">
+                <div class="max-w-[1400px] mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="font-display text-7xl md:text-8xl font-bold text-bdr">01</span>
+                        <h3 class="mt-4 font-display text-2xl md:text-3xl font-semibold text-graphite">Raw Material
+                            Handling</h3>
+                        <p class="mt-4 font-body text-base text-slate leading-relaxed max-w-md">High-grade polypropylene
+                            and polymers are sourced, tested, and stored in controlled environments. Each batch is
+                            verified for material consistency before entering production.</p>
+                    </div>
+                    <div class="aspect-[4/3] bg-[#E8E5DF] rounded-sm overflow-hidden img-reveal">
+                        <img src="https://picsum.photos/seed/raw-material-pellets/900/675" alt="Raw Material Handling"
+                            class="w-full h-full object-cover"
+                            style="filter: grayscale(70%) contrast(1.05) brightness(0.9);">
+                    </div>
+                </div>
+            </div>
+            <div class="process-panel flex items-center px-6 md:px-8 lg:px-12">
+                <div class="max-w-[1400px] mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="font-display text-7xl md:text-8xl font-bold text-bdr">02</span>
+                        <h3 class="mt-4 font-display text-2xl md:text-3xl font-semibold text-graphite">Mould Development
+                        </h3>
+                        <p class="mt-4 font-body text-base text-slate leading-relaxed max-w-md">Precision moulds are
+                            designed and developed in-house using advanced CAD/CAM systems. Each mould is engineered for
+                            accuracy, durability, and optimal material flow.</p>
+                    </div>
+                    <div class="aspect-[4/3] bg-[#E8E5DF] rounded-sm overflow-hidden img-reveal">
+                        <img src="https://picsum.photos/seed/steel-mould-precision/900/675" alt="Mould Development"
+                            class="w-full h-full object-cover"
+                            style="filter: grayscale(70%) contrast(1.05) brightness(0.9);">
+                    </div>
+                </div>
+            </div>
+            <div class="process-panel flex items-center px-6 md:px-8 lg:px-12">
+                <div class="max-w-[1400px] mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="font-display text-7xl md:text-8xl font-bold text-bdr">03</span>
+                        <h3 class="mt-4 font-display text-2xl md:text-3xl font-semibold text-graphite">Injection
+                            Moulding</h3>
+                        <p class="mt-4 font-body text-base text-slate leading-relaxed max-w-md">Advanced injection
+                            moulding machines operate with precise temperature, pressure, and cycle controls. Each piece
+                            is moulded to exact specifications with consistent wall thickness and structural integrity.
+                        </p>
+                    </div>
+                    <div class="aspect-[4/3] bg-[#E8E5DF] rounded-sm overflow-hidden img-reveal">
+                        <img src="https://picsum.photos/seed/injection-moulding-machine/900/675"
+                            alt="Injection Moulding" class="w-full h-full object-cover"
+                            style="filter: grayscale(70%) contrast(1.05) brightness(0.9);">
+                    </div>
+                </div>
+            </div>
+            <div class="process-panel flex items-center px-6 md:px-8 lg:px-12">
+                <div class="max-w-[1400px] mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="font-display text-7xl md:text-8xl font-bold text-bdr">04</span>
+                        <h3 class="mt-4 font-display text-2xl md:text-3xl font-semibold text-graphite">Quality Testing
+                        </h3>
+                        <p class="mt-4 font-body text-base text-slate leading-relaxed max-w-md">Every production batch
+                            undergoes rigorous quality checks — load testing, dimensional verification, surface
+                            inspection, and durability assessment before approval.</p>
+                    </div>
+                    <div class="aspect-[4/3] bg-[#E8E5DF] rounded-sm overflow-hidden img-reveal">
+                        <img src="https://picsum.photos/seed/quality-inspection-lab/900/675" alt="Quality Testing"
+                            class="w-full h-full object-cover"
+                            style="filter: grayscale(70%) contrast(1.05) brightness(0.9);">
+                    </div>
+                </div>
+            </div>
+            <div class="process-panel flex items-center px-6 md:px-8 lg:px-12">
+                <div class="max-w-[1400px] mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="font-display text-7xl md:text-8xl font-bold text-bdr">05</span>
+                        <h3 class="mt-4 font-display text-2xl md:text-3xl font-semibold text-graphite">Assembly &
+                            Packaging</h3>
+                        <p class="mt-4 font-body text-base text-slate leading-relaxed max-w-md">Products are assembled,
+                            cleaned, and packaged using standardized processes designed to prevent damage during
+                            transit. Stackable packaging optimizes container utilization.</p>
+                    </div>
+                    <div class="aspect-[4/3] bg-[#E8E5DF] rounded-sm overflow-hidden img-reveal">
+                        <img src="https://picsum.photos/seed/packaging-warehouse-stack/900/675"
+                            alt="Assembly & Packaging" class="w-full h-full object-cover"
+                            style="filter: grayscale(70%) contrast(1.05) brightness(0.9);">
+                    </div>
+                </div>
+            </div>
+            <div class="process-panel flex items-center px-6 md:px-8 lg:px-12">
+                <div class="max-w-[1400px] mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="font-display text-7xl md:text-8xl font-bold text-bdr">06</span>
+                        <h3 class="mt-4 font-display text-2xl md:text-3xl font-semibold text-graphite">Nationwide
+                            Dispatch</h3>
+                        <p class="mt-4 font-body text-base text-slate leading-relaxed max-w-md">Finished goods move from
+                            our warehouse to a nationwide distribution network. Optimized logistics ensure timely
+                            delivery to dealers, institutions, and corporate buyers across India.</p>
+                    </div>
+                    <div class="aspect-[4/3] bg-[#E8E5DF] rounded-sm overflow-hidden img-reveal">
+                        <img src="https://picsum.photos/seed/warehouse-dispatch-truck/900/675" alt="Nationwide Dispatch"
+                            class="w-full h-full object-cover"
+                            style="filter: grayscale(70%) contrast(1.05) brightness(0.9);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section id="products" class="py-24 md:py-32 lg:py-40">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+                <div>
+                    <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">Product
+                        Range</span>
+                    <h2
+                        class="mt-4 font-display text-3xl md:text-5xl lg:text-[56px] font-semibold leading-[1] tracking-tight text-graphite split-reveal">
+                        Engineered for<br>every space.
+                    </h2>
+                </div>
+                <p class="font-body text-base text-slate leading-relaxed max-w-md reveal-up">
+                    A comprehensive range of moulded plastic furniture designed for homes, workplaces, institutions, and
+                    public spaces.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <!-- Chairs -->
+                <div class="category-card group rounded-sm overflow-hidden reveal-up interactive-el">
+                    <div class="cat-bg bg-[#EAE7E1] absolute inset-0"></div>
+                    <div
+                        class="relative grid md:grid-cols-[1fr_2fr] items-center min-h-[280px] md:min-h-[340px] p-8 md:p-12 lg:p-16">
+                        <div>
+                            <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-slate">01</span>
+                            <h3 class="mt-2 font-display text-2xl md:text-3xl font-semibold text-graphite">Chairs</h3>
+                            <p class="mt-3 font-body text-sm md:text-base text-slate leading-relaxed max-w-sm">Monoblock
+                                chairs, armchairs, dining chairs, and ergonomic seating — moulded for strength, comfort,
+                                and stackability.</p>
+                            <a href="#"
+                                class="mt-6 inline-flex items-center gap-2 font-body text-sm font-medium text-bronze interactive-el">
+                                Explore Range <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                            </a>
+                        </div>
+                        <div class="hidden md:flex justify-end">
+                            <div
+                                class="w-48 h-48 lg:w-64 lg:h-64 rounded-full bg-[#DDD9D2] flex items-center justify-center">
+                                <iconify-icon icon="lucide:armchair" width="64" class="text-[#C4BFB6]"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tables -->
+                <div class="category-card group rounded-sm overflow-hidden reveal-up interactive-el">
+                    <div class="cat-bg bg-[#E5E0D8] absolute inset-0"></div>
+                    <div
+                        class="relative grid md:grid-cols-[1fr_2fr] items-center min-h-[280px] md:min-h-[340px] p-8 md:p-12 lg:p-16">
+                        <div>
+                            <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-slate">02</span>
+                            <h3 class="mt-2 font-display text-2xl md:text-3xl font-semibold text-graphite">Tables</h3>
+                            <p class="mt-3 font-body text-sm md:text-base text-slate leading-relaxed max-w-sm">Study
+                                tables, dining tables, conference tables, and folding tables — engineered for stability
+                                and daily use across environments.</p>
+                            <a href="#"
+                                class="mt-6 inline-flex items-center gap-2 font-body text-sm font-medium text-bronze interactive-el">
+                                Explore Range <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                            </a>
+                        </div>
+                        <div class="hidden md:flex justify-end">
+                            <div
+                                class="w-48 h-48 lg:w-64 lg:h-64 rounded-full bg-[#D5CFC5] flex items-center justify-center">
+                                <iconify-icon icon="lucide:square" width="64" class="text-[#BEB8AC]"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Storage -->
+                <div class="category-card group rounded-sm overflow-hidden reveal-up interactive-el">
+                    <div class="cat-bg bg-[#E0DBD3] absolute inset-0"></div>
+                    <div
+                        class="relative grid md:grid-cols-[1fr_2fr] items-center min-h-[280px] md:min-h-[340px] p-8 md:p-12 lg:p-16">
+                        <div>
+                            <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-slate">03</span>
+                            <h3 class="mt-2 font-display text-2xl md:text-3xl font-semibold text-graphite">Storage</h3>
+                            <p class="mt-3 font-body text-sm md:text-base text-slate leading-relaxed max-w-sm">Shelves,
+                                cupboards, racks, and organiser units — modular storage solutions moulded for durability
+                                and load-bearing performance.</p>
+                            <a href="#"
+                                class="mt-6 inline-flex items-center gap-2 font-body text-sm font-medium text-bronze interactive-el">
+                                Explore Range <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                            </a>
+                        </div>
+                        <div class="hidden md:flex justify-end">
+                            <div
+                                class="w-48 h-48 lg:w-64 lg:h-64 rounded-full bg-[#CEC7BC] flex items-center justify-center">
+                                <iconify-icon icon="lucide:layers" width="64" class="text-[#B5ADA1]"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kids & Institutional Row -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="category-card group rounded-sm overflow-hidden reveal-up interactive-el">
+                        <div class="cat-bg bg-[#D8E2DF] absolute inset-0"></div>
+                        <div class="relative p-8 md:p-10 min-h-[260px] flex flex-col justify-between">
+                            <div>
+                                <span
+                                    class="font-body text-xs font-medium uppercase tracking-[0.2em] text-slate">04</span>
+                                <h3 class="mt-2 font-display text-xl md:text-2xl font-semibold text-graphite">Kids
+                                    Furniture</h3>
+                                <p class="mt-2 font-body text-sm text-slate leading-relaxed">Desks, chairs, and study
+                                    sets designed for young learners — safe, colourful, and durable.</p>
+                            </div>
+                            <a href="#"
+                                class="inline-flex items-center gap-2 font-body text-sm font-medium text-bronze interactive-el">
+                                Explore <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="category-card group rounded-sm overflow-hidden reveal-up interactive-el">
+                        <div class="cat-bg bg-[#E3DDD5] absolute inset-0"></div>
+                        <div class="relative p-8 md:p-10 min-h-[260px] flex flex-col justify-between">
+                            <div>
+                                <span
+                                    class="font-body text-xs font-medium uppercase tracking-[0.2em] text-slate">05</span>
+                                <h3 class="mt-2 font-display text-xl md:text-2xl font-semibold text-graphite">
+                                    Institutional</h3>
+                                <p class="mt-2 font-body text-sm text-slate leading-relaxed">School, hospital, and
+                                    office furniture built for high-traffic environments and continuous use.</p>
+                            </div>
+                            <a href="#"
+                                class="inline-flex items-center gap-2 font-body text-sm font-medium text-bronze interactive-el">
+                                Explore <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Outdoor -->
+                <div class="category-card group rounded-sm overflow-hidden reveal-up interactive-el">
+                    <div class="cat-bg bg-[#D5DFDB] absolute inset-0"></div>
+                    <div
+                        class="relative grid md:grid-cols-[1fr_2fr] items-center min-h-[240px] md:min-h-[300px] p-8 md:p-12 lg:p-16">
+                        <div>
+                            <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-slate">06</span>
+                            <h3 class="mt-2 font-display text-2xl md:text-3xl font-semibold text-graphite">Outdoor
+                                Furniture</h3>
+                            <p class="mt-3 font-body text-sm md:text-base text-slate leading-relaxed max-w-sm">Garden
+                                chairs, benches, and outdoor tables — UV-stabilised, weather-resistant, and built for
+                                open environments.</p>
+                            <a href="#"
+                                class="mt-6 inline-flex items-center gap-2 font-body text-sm font-medium text-bronze interactive-el">
+                                Explore Range <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                            </a>
+                        </div>
+                        <div class="hidden md:flex justify-end">
+                            <div
+                                class="w-48 h-48 lg:w-64 lg:h-64 rounded-full bg-[#C2CEC9] flex items-center justify-center">
+                                <iconify-icon icon="lucide:sun" width="64" class="text-[#A5B2AC]"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infrastructure -->
+    <section id="infrastructure" class="py-24 md:py-32 lg:py-40 bg-white">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="order-2 lg:order-1 grid grid-cols-2 gap-4 img-reveal">
+                    <div class="aspect-[3/4] bg-[#E8E5DF] rounded-sm overflow-hidden">
+                        <img src="https://picsum.photos/seed/factory-exterior-industrial/600/800" alt="Factory Exterior"
+                            class="w-full h-full object-cover"
+                            style="filter: grayscale(80%) contrast(1.05) brightness(0.85);">
+                    </div>
+                    <div class="aspect-[3/4] bg-[#E8E5DF] rounded-sm overflow-hidden mt-12">
+                        <img src="https://picsum.photos/seed/warehouse-interior-shelves/600/800" alt="Warehouse"
+                            class="w-full h-full object-cover"
+                            style="filter: grayscale(80%) contrast(1.05) brightness(0.85);">
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <span
+                        class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">Infrastructure</span>
+                    <h2
+                        class="mt-6 font-display text-3xl md:text-5xl lg:text-[56px] font-semibold leading-[1] tracking-tight text-graphite split-reveal">
+                        A facility built for scale.
+                    </h2>
+                    <p class="mt-8 font-body text-base md:text-lg text-slate leading-relaxed reveal-up">
+                        Our integrated manufacturing campus brings every stage of production under one roof. From mould
+                        development and injection moulding to quality assurance and warehousing — the entire chain
+                        operates within a coordinated facility designed for output, consistency, and growth.
+                    </p>
+                    <div class="mt-10 space-y-4">
+                        <div class="flex items-start gap-4 reveal-up">
+                            <div class="w-1.5 h-1.5 rounded-full bg-ind-green mt-2.5 shrink-0"></div>
+                            <div>
+                                <div class="font-body text-sm font-medium text-graphite">In-house mould development and
+                                    maintenance</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 reveal-up">
+                            <div class="w-1.5 h-1.5 rounded-full bg-ind-green mt-2.5 shrink-0"></div>
+                            <div>
+                                <div class="font-body text-sm font-medium text-graphite">Multiple injection moulding
+                                    production lines</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 reveal-up">
+                            <div class="w-1.5 h-1.5 rounded-full bg-ind-green mt-2.5 shrink-0"></div>
+                            <div>
+                                <div class="font-body text-sm font-medium text-graphite">Dedicated quality control
+                                    laboratory</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 reveal-up">
+                            <div class="w-1.5 h-1.5 rounded-full bg-ind-green mt-2.5 shrink-0"></div>
+                            <div>
+                                <div class="font-body text-sm font-medium text-graphite">On-site warehousing and
+                                    dispatch bay</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Production Capacity — Statistics -->
+    <section class="py-24 md:py-32 lg:py-40">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="text-center mb-16 md:mb-20">
+                <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">By The
+                    Numbers</span>
+                <h2
+                    class="mt-4 font-display text-3xl md:text-5xl font-semibold leading-[1] tracking-tight text-graphite split-reveal">
+                    Production at scale.
+                </h2>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-bdr rounded-sm overflow-hidden">
+                <div class="bg-ivory p-8 md:p-10 lg:p-12 text-center reveal-up">
+                    <div class="font-display text-4xl md:text-5xl lg:text-[56px] font-semibold text-graphite stat-number"
+                        data-target="50000" data-suffix="+">0</div>
+                    <div class="mt-3 font-body text-sm text-slate">Pieces manufactured monthly</div>
+                </div>
+                <div class="bg-ivory p-8 md:p-10 lg:p-12 text-center reveal-up">
+                    <div class="font-display text-4xl md:text-5xl lg:text-[56px] font-semibold text-graphite stat-number"
+                        data-target="100000" data-suffix="">0</div>
+                    <div class="mt-3 font-body text-sm text-slate">Sq. ft. manufacturing area</div>
+                </div>
+                <div class="bg-ivory p-8 md:p-10 lg:p-12 text-center reveal-up">
+                    <div class="font-display text-4xl md:text-5xl lg:text-[56px] font-semibold text-graphite stat-number"
+                        data-target="500" data-suffix="+">0</div>
+                    <div class="mt-3 font-body text-sm text-slate">Dealer network partners</div>
+                </div>
+                <div class="bg-ivory p-8 md:p-10 lg:p-12 text-center reveal-up">
+                    <div class="font-display text-4xl md:text-5xl lg:text-[56px] font-semibold text-graphite stat-number"
+                        data-target="200" data-suffix="+">0</div>
+                    <div class="mt-3 font-body text-sm text-slate">Cities served across India</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Served -->
+    <section id="industries" class="py-24 md:py-32 lg:py-40 bg-white">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20">
+                <div>
+                    <span
+                        class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">Industries</span>
+                    <h2
+                        class="mt-4 font-display text-3xl md:text-5xl font-semibold leading-[1] tracking-tight text-graphite split-reveal">
+                        Furniture for every sector.
+                    </h2>
+                    <p class="mt-6 font-body text-base text-slate leading-relaxed reveal-up">
+                        From homes to hospitals, schools to corporate offices — our products serve diverse sectors with
+                        the same standard of manufacturing quality.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Residential</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Education</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Healthcare</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Corporate</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Government</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Hospitality</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Public Spaces</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Retail</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Industrial</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Event Management</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Food Service</div>
+                    <div
+                        class="industry-tag border border-bdr rounded-full px-6 py-3 font-body text-sm font-medium text-graphite interactive-el reveal-up">
+                        Religious Institutions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Adhunik -->
+    <section class="py-24 md:py-32 lg:py-40">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-16 md:mb-20">
+                    <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">Why
+                        Adhunik</span>
+                    <h2
+                        class="mt-4 font-display text-3xl md:text-5xl font-semibold leading-[1] tracking-tight text-graphite split-reveal">
+                        What sets us apart.
+                    </h2>
+                </div>
+                <div class="space-y-0">
+                    <div
+                        class="py-8 border-t border-bdr flex flex-col md:flex-row md:items-baseline gap-2 md:gap-12 reveal-up">
+                        <span class="font-display text-sm font-medium text-slate shrink-0 w-48">Manufacturing
+                            Control</span>
+                        <p class="font-body text-base md:text-lg text-graphite leading-relaxed">Complete in-house
+                            production — from mould design to final dispatch. No outsourcing of core manufacturing
+                            processes.</p>
+                    </div>
+                    <div
+                        class="py-8 border-t border-bdr flex flex-col md:flex-row md:items-baseline gap-2 md:gap-12 reveal-up">
+                        <span class="font-display text-sm font-medium text-slate shrink-0 w-48">Material
+                            Precision</span>
+                        <p class="font-body text-base md:text-lg text-graphite leading-relaxed">High-grade polypropylene
+                            processed under controlled conditions. Every batch tested for consistency before production.
+                        </p>
+                    </div>
+                    <div
+                        class="py-8 border-t border-bdr flex flex-col md:flex-row md:items-baseline gap-2 md:gap-12 reveal-up">
+                        <span class="font-display text-sm font-medium text-slate shrink-0 w-48">Production Scale</span>
+                        <p class="font-body text-base md:text-lg text-graphite leading-relaxed">Capacity to deliver
+                            large-volume orders with consistent quality. Built to serve institutional and government
+                            procurement at scale.</p>
+                    </div>
+                    <div
+                        class="py-8 border-t border-bdr flex flex-col md:flex-row md:items-baseline gap-2 md:gap-12 reveal-up">
+                        <span class="font-display text-sm font-medium text-slate shrink-0 w-48">Product Range</span>
+                        <p class="font-body text-base md:text-lg text-graphite leading-relaxed">Over 200 product
+                            variants across chairs, tables, storage, kids furniture, outdoor, and institutional
+                            categories.</p>
+                    </div>
+                    <div
+                        class="py-8 border-t border-bdr flex flex-col md:flex-row md:items-baseline gap-2 md:gap-12 reveal-up">
+                        <span class="font-display text-sm font-medium text-slate shrink-0 w-48">Distribution
+                            Network</span>
+                        <p class="font-body text-base md:text-lg text-graphite leading-relaxed">Established dealer and
+                            distributor network spanning 200+ cities. Reliable supply chain with nationwide reach.</p>
+                    </div>
+                    <div class="py-8 border-t border-bdr border-b reveal-up">
+                        <span
+                            class="font-display text-sm font-medium text-slate shrink-0 w-48 block mb-2 md:mb-0 md:inline-block">Continuous
+                            Innovation</span>
+                        <p class="font-body text-base md:text-lg text-graphite leading-relaxed">Dedicated focus on new
+                            product development, mould technology upgrades, and process optimization.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dealer Network -->
+    <section class="py-24 md:py-32 lg:py-40 bg-ind-green text-ivory">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div>
+                    <span
+                        class="font-body text-xs font-medium uppercase tracking-[0.2em] text-[rgba(247,245,241,0.5)] reveal-up">Dealer
+                        Network</span>
+                    <h2
+                        class="mt-4 font-display text-3xl md:text-5xl lg:text-[56px] font-semibold leading-[1] tracking-tight split-reveal">
+                        Nationwide presence.<br>Local reliability.
+                    </h2>
+                </div>
+                <div>
+                    <p class="font-body text-base md:text-lg text-[rgba(247,245,241,0.7)] leading-relaxed reveal-up">
+                        Adhunik furniture reaches end-users through a network of 500+ dealers and distributors across
+                        India. Our partners are supported with consistent supply, product training, and marketing
+                        collateral to drive retail performance.
+                    </p>
+                    <div class="mt-10 grid grid-cols-3 gap-6">
+                        <div class="reveal-up">
+                            <div class="font-display text-3xl md:text-4xl font-semibold stat-number" data-target="500"
+                                data-suffix="+">0</div>
+                            <div class="mt-1 font-body text-sm text-[rgba(247,245,241,0.5)]">Dealers</div>
+                        </div>
+                        <div class="reveal-up">
+                            <div class="font-display text-3xl md:text-4xl font-semibold stat-number" data-target="200"
+                                data-suffix="+">0</div>
+                            <div class="mt-1 font-body text-sm text-[rgba(247,245,241,0.5)]">Cities</div>
+                        </div>
+                        <div class="reveal-up">
+                            <div class="font-display text-3xl md:text-4xl font-semibold stat-number" data-target="28"
+                                data-suffix="">0</div>
+                            <div class="mt-1 font-body text-sm text-[rgba(247,245,241,0.5)]">States</div>
+                        </div>
+                    </div>
+                    <div class="mt-10 reveal-up">
+                        <a href="#contact"
+                            class="magnetic-btn border border-[rgba(247,245,241,0.3)] text-ivory font-body text-sm font-medium px-7 py-3.5 rounded-full hover:bg-ivory hover:text-ind-green transition-all duration-400 interactive-el cta-el">
+                            <span>Become a Dealer</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 md:py-32 lg:py-40">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="text-center mb-16 md:mb-20">
+                <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">From Our
+                    Partners</span>
+                <h2
+                    class="mt-4 font-display text-3xl md:text-5xl font-semibold leading-[1] tracking-tight text-graphite split-reveal">
+                    Trusted across India.
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+                <div class="reveal-up">
+                    <div class="quote-mark">"</div>
+                    <p class="font-body text-base text-graphite leading-relaxed -mt-8">
+                        We've been distributing Adhunik products for over a decade. The consistency in quality and the
+                        range of products make it easy to serve different customer segments from a single brand.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-bdr">
+                        <div class="font-body text-sm font-medium text-graphite">Rajesh Mehta</div>
+                        <div class="font-body text-sm text-slate">Distributor, Rajasthan</div>
+                    </div>
+                </div>
+                <div class="reveal-up">
+                    <div class="quote-mark">"</div>
+                    <p class="font-body text-base text-graphite leading-relaxed -mt-8">
+                        For our school furniture procurement, we needed a manufacturer who could deliver 5,000 chairs
+                        within a deadline. Adhunik delivered on time, with uniform quality across the entire batch.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-bdr">
+                        <div class="font-body text-sm font-medium text-graphite">Priya Sharma</div>
+                        <div class="font-body text-sm text-slate">Procurement Head, Delhi Public School Group</div>
+                    </div>
+                </div>
+                <div class="reveal-up">
+                    <div class="quote-mark">"</div>
+                    <p class="font-body text-base text-graphite leading-relaxed -mt-8">
+                        We furnished an entire 200-room hotel project with Adhunik's outdoor and dining range. The
+                        products have held up remarkably well through two years of continuous commercial use.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-bdr">
+                        <div class="font-body text-sm font-medium text-graphite">Vikram Patel</div>
+                        <div class="font-body text-sm text-slate">Interior Contractor, Gujarat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability -->
+    <section class="py-24 md:py-32 lg:py-40 bg-white">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div>
+                    <span
+                        class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">Sustainability</span>
+                    <h2
+                        class="mt-4 font-display text-3xl md:text-5xl font-semibold leading-[1] tracking-tight text-graphite split-reveal">
+                        Responsible manufacturing.
+                    </h2>
+                </div>
+                <div class="space-y-6">
+                    <p class="font-body text-base md:text-lg text-slate leading-relaxed reveal-up">
+                        Plastic furniture, when manufactured responsibly, is inherently sustainable. Our products are
+                        100% recyclable, require no natural wood, and last for years — reducing replacement cycles and
+                        waste.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 reveal-up">
+                            <div class="w-1.5 h-1.5 rounded-full bg-ind-green mt-2.5 shrink-0"></div>
+                            <p class="font-body text-sm text-graphite leading-relaxed">100% recyclable polypropylene —
+                                no mixed-material complications</p>
+                        </div>
+                        <div class="flex items-start gap-4 reveal-up">
+                            <div class="w-1.5 h-1.5 rounded-full bg-ind-green mt-2.5 shrink-0"></div>
+                            <p class="font-body text-sm text-graphite leading-relaxed">Zero deforestation — no wood or
+                                natural fibre input</p>
+                        </div>
+                        <div class="flex items-start gap-4 reveal-up">
+                            <div class="w-1.5 h-1.5 rounded-full bg-ind-green mt-2.5 shrink-0"></div>
+                            <p class="font-body text-sm text-graphite leading-relaxed">Optimised moulding processes
+                                minimise material waste</p>
+                        </div>
+                        <div class="flex items-start gap-4 reveal-up">
+                            <div class="w-1.5 h-1.5 rounded-full bg-ind-green mt-2.5 shrink-0"></div>
+                            <p class="font-body text-sm text-graphite leading-relaxed">Durable products reduce
+                                replacement frequency and landfill burden</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="py-24 md:py-32 lg:py-40">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="bg-graphite rounded-sm p-10 md:p-16 lg:p-24 text-ivory relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-1/2 h-full opacity-[0.03]"
+                    style="background: linear-gradient(to left, #F7F5F1, transparent);"></div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="font-body text-xs font-medium uppercase tracking-[0.2em] text-bronze reveal-up">Get In
+                        Touch</span>
+                    <h2
+                        class="mt-6 font-display text-3xl md:text-5xl lg:text-[56px] font-semibold leading-[1] tracking-tight split-reveal">
+                        Let's discuss your requirements.
+                    </h2>
+                    <p
+                        class="mt-6 font-body text-base md:text-lg text-[rgba(247,245,241,0.6)] leading-relaxed reveal-up">
+                        Whether you're a distributor, institutional buyer, or procurement team — we're equipped to
+                        handle orders at any scale. Reach out and our team will respond within 24 hours.
+                    </p>
+                    <div class="mt-10 flex flex-wrap gap-4 reveal-up">
+                        <a href="mailto:info@adhunikfurniture.in"
+                            class="magnetic-btn bg-ivory text-graphite font-body text-sm font-medium px-7 py-3.5 rounded-full hover:bg-bronze hover:text-ivory transition-colors duration-400 interactive-el cta-el">
+                            <span>Contact Us</span>
+                        </a>
+                        <a href="tel:+919876543210"
+                            class="magnetic-btn border border-[rgba(247,245,241,0.2)] text-ivory font-body text-sm font-medium px-7 py-3.5 rounded-full hover:border-ivory transition-colors duration-400 interactive-el">
+                            <span>Call Now</span>
+                        </a>
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-[rgba(247,245,241,0.1)] grid sm:grid-cols-3 gap-6 reveal-up">
+                        <div>
+                            <div class="font-body text-xs text-[rgba(247,245,241,0.4)] uppercase tracking-wider">Email
+                            </div>
+                            <div class="mt-1 font-body text-sm text-ivory">info@adhunikfurniture.in</div>
+                        </div>
+                        <div>
+                            <div class="font-body text-xs text-[rgba(247,245,241,0.4)] uppercase tracking-wider">Phone
+                            </div>
+                            <div class="mt-1 font-body text-sm text-ivory">+91 98765 43210</div>
+                        </div>
+                        <div>
+                            <div class="font-body text-xs text-[rgba(247,245,241,0.4)] uppercase tracking-wider">
+                                Location</div>
+                            <div class="mt-1 font-body text-sm text-ivory">Industrial Area, India</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 md:py-20 border-t border-bdr">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-8 lg:px-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+                <div class="lg:col-span-1">
+                    <div class="font-display font-bold text-xl tracking-tight text-graphite">Adhunik<span
+                            class="text-ind-green">.</span></div>
+                    <p class="mt-4 font-body text-sm text-slate leading-relaxed max-w-xs">India's premium plastic
+                        furniture manufacturer. Designed, engineered, and delivered at scale.</p>
+                </div>
+                <div>
+                    <div class="font-body text-xs font-medium uppercase tracking-[0.15em] text-slate mb-4">Products
+                    </div>
+                    <div class="space-y-3">
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Chairs</a>
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Tables</a>
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Storage</a>
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Kids
+                            Furniture</a>
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Outdoor</a>
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Institutional</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-body text-xs font-medium uppercase tracking-[0.15em] text-slate mb-4">Company</div>
+                    <div class="space-y-3">
+                        <a href="#manufacturing"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Manufacturing</a>
+                        <a href="#infrastructure"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Infrastructure</a>
+                        <a href="#industries"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Industries</a>
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Dealer
+                            Network</a>
+                        <a href="#contact"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-body text-xs font-medium uppercase tracking-[0.15em] text-slate mb-4">Connect</div>
+                    <div class="space-y-3">
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">LinkedIn</a>
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Instagram</a>
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">Facebook</a>
+                        <a href="#"
+                            class="block font-body text-sm text-graphite hover:text-bronze transition-colors interactive-el">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-bdr flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="font-body text-xs text-slate">© 2025 Adhunik Furniture. All rights reserved.</div>
+                <div class="flex gap-6">
+                    <a href="#"
+                        class="font-body text-xs text-slate hover:text-graphite transition-colors interactive-el">Privacy
+                        Policy</a>
+                    <a href="#"
+                        class="font-body text-xs text-slate hover:text-graphite transition-colors interactive-el">Terms
+                        of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js 3D Scene -->
+    <script type="module">
+        import * as THREE from 'three';
+
+        const canvas = document.getElementById('three-canvas');
+        const hero = document.getElementById('hero');
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setClearColor(0x000000, 0);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.2;
+
+        function resize() {
+            const rect = hero.getBoundingClientRect();
+            renderer.setSize(rect.width, rect.height);
+            camera.aspect = rect.width / rect.height;
+            camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // Lighting — studio setup
+        const ambientLight = new THREE.AmbientLight(0xF7F5F1, 0.6);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xF7F5F1, 1.8);
+        keyLight.position.set(3, 4, 5);
+        scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xD7D4CF, 0.6);
+        fillLight.position.set(-3, 2, 3);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.DirectionalLight(0x1E4E45, 0.4);
+        rimLight.position.set(0, -2, -3);
+        scene.add(rimLight);
+
+        // Create moulded form — deformed icosahedron
+        const geometry = new THREE.IcosahedronGeometry(1.2, 5);
+        const posAttr = geometry.getAttribute('position');
+        const vertex = new THREE.Vector3();
+
+        for (let i = 0; i < posAttr.count; i++) {
+            vertex.fromBufferAttribute(posAttr, i);
+            const displacement =
+                Math.sin(vertex.x * 1.8 + 0.5) *
+                Math.cos(vertex.y * 1.8 + 0.3) *
+                Math.sin(vertex.z * 1.8 + 0.7) * 0.12 +
+                Math.sin(vertex.x * 3.5) * Math.cos(vertex.y * 3.5) * 0.04;
+            vertex.normalize().multiplyScalar(1.2 + displacement);
+            posAttr.setXYZ(i, vertex.x, vertex.y, vertex.z);
+        }
+        geometry.computeVertexNormals();
+
+        const material = new THREE.MeshPhysicalMaterial({
+            color: 0xE8E5DF,
+            roughness: 0.35,
+            metalness: 0.0,
+            clearcoat: 0.3,
+            clearcoatRoughness: 0.4,
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        // Mouse tracking
+        let mouseX = 0, mouseY = 0;
+        let targetX = 0, targetY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        // Animation loop
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+
+            targetX += (mouseX * 0.3 - targetX) * 0.05;
+            targetY += (-mouseY * 0.3 - targetY) * 0.05;
+
+            mesh.rotation.y = t * 0.15 + targetX;
+            mesh.rotation.x = targetY * 0.5;
+            mesh.rotation.z = Math.sin(t * 0.1) * 0.05;
+
+            // Subtle vertex animation
+            const posAttr2 = geometry.getAttribute('position');
+            for (let i = 0; i < posAttr2.count; i++) {
+                vertex.fromBufferAttribute(posAttr2, i);
+                const baseLen = vertex.length();
+                const displacement =
+                    Math.sin(vertex.x * 1.8 + 0.5 + t * 0.3) *
+                    Math.cos(vertex.y * 1.8 + 0.3 + t * 0.2) *
+                    Math.sin(vertex.z * 1.8 + 0.7 + t * 0.25) * 0.06 +
+                    Math.sin(vertex.x * 3.5 + t * 0.4) * Math.cos(vertex.y * 3.5 + t * 0.3) * 0.02;
+                vertex.normalize().multiplyScalar(1.2 + displacement);
+                posAttr2.setXYZ(i, vertex.x, vertex.y, vertex.z);
+            }
+            posAttr2.needsUpdate = true;
+            geometry.computeVertexNormals();
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Fade in
+        gsap.fromTo(canvas, { opacity: 0 }, { opacity: 1, duration: 2, delay: 0.5, ease: 'power2.out' });
+
+        // Parallax on scroll
+        gsap.to(mesh.rotation, {
+            x: 0.3,
+            scrollTrigger: {
+                trigger: hero,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1
+            }
+        });
+        gsap.to(mesh.position, {
+            y: -0.5,
+            scrollTrigger: {
+                trigger: hero,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1
+            }
+        });
+    </script>
+
+    <!-- Main Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Register GSAP plugins
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Lenis Smooth Scroll
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                smooth: true
+            });
+
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+            gsap.ticker.lagSmoothing(0);
+
+            // Custom Cursor
+            const cursorDot = document.getElementById('cursorDot');
+            const cursorRing = document.getElementById('cursorRing');
+            let cx = 0, cy = 0, rx = 0, ry = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                cx = e.clientX; cy = e.clientY;
+            });
+
+            function updateCursor() {
+                rx += (cx - rx) * 0.15;
+                ry += (cy - ry) * 0.15;
+                cursorDot.style.left = cx + 'px';
+                cursorDot.style.top = cy + 'px';
+                cursorRing.style.left = rx + 'px';
+                cursorRing.style.top = ry + 'px';
+                requestAnimationFrame(updateCursor);
+            }
+            updateCursor();
+
+            // Cursor hover states
+            document.querySelectorAll('.interactive-el').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorDot.classList.add('hovering');
+                    cursorRing.classList.add('hovering');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorDot.classList.remove('hovering');
+                    cursorRing.classList.remove('hovering');
+                });
+            });
+            document.querySelectorAll('.cta-el').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorDot.classList.add('cta-hover');
+                    cursorRing.classList.add('cta-hover');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorDot.classList.remove('cta-hover');
+                    cursorRing.classList.remove('cta-hover');
+                });
+            });
+
+            // Magnetic Buttons
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    gsap.to(btn, { x: x * 0.2, y: y * 0.2, duration: 0.3, ease: 'power2.out' });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'power3.out' });
+                });
+            });
+
+            // Hero headline animation
+            gsap.to('.hero-headline .word-inner', {
+                y: 0,
+                duration: 1,
+                ease: 'power3.out',
+                stagger: 0.1,
+                delay: 0.3
+            });
+
+            // Hero fade-ins
+            gsap.to('#hero .fade-in', {
+                opacity: 1,
+                duration: 1,
+                ease: 'power2.out',
+                stagger: 0.15,
+                delay: 0.8
+            });
+
+            // Divider lines
+            document.querySelectorAll('.divider-line').forEach(line => {
+                gsap.to(line, {
+                    scaleX: 1,
+                    duration: 1.2,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: line, start: 'top 85%' }
+                });
+            });
+
+            // Split text reveals
+            document.querySelectorAll('.split-reveal').forEach(el => {
+                const split = new SplitType(el, { types: 'words' });
+                gsap.from(split.words, {
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.7,
+                    ease: 'power3.out',
+                    stagger: 0.015,
+                    scrollTrigger: { trigger: el, start: 'top 85%' }
+                });
+            });
+
+            // Reveal up
+            document.querySelectorAll('.reveal-up').forEach(el => {
+                gsap.to(el, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: el, start: 'top 88%' }
+                });
+            });
+
+            // Image reveals
+            document.querySelectorAll('.img-reveal').forEach(el => {
+                gsap.to(el, {
+                    clipPath: 'inset(0% 0 0 0)',
+                    duration: 1.2,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: el, start: 'top 80%' }
+                });
+            });
+
+            // Scale in
+            document.querySelectorAll('.scale-in').forEach(el => {
+                gsap.to(el, {
+                    opacity: 1,
+                    scale: 1,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: el, start: 'top 85%' }
+                });
+            });
+
+            // Stat counters
+            document.querySelectorAll('.stat-number').forEach(el => {
+                const target = parseInt(el.dataset.target);
+                const suffix = el.dataset.suffix || '';
+                const counter = { val: 0 };
+
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: 'top 88%',
+                    once: true,
+                    onEnter: () => {
+                        gsap.to(counter, {
+                            val: target,
+                            duration: 2,
+                            ease: 'power2.out',
+                            onUpdate: () => {
+                                el.textContent = Math.round(counter.val).toLocaleString('en-IN') + suffix;
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Horizontal scroll — Manufacturing Process
+            const processTrack = document.querySelector('.process-track');
+            const processSection = document.querySelector('.process-section');
+
+            if (processTrack && processSection) {
+                const totalScroll = processTrack.scrollWidth - window.innerWidth;
+
+                gsap.to(processTrack, {
+                    x: -totalScroll,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: processSection,
+                        pin: true,
+                        scrub: 1,
+                        end: () => '+=' + totalScroll,
+                        invalidateOnRefresh: true
+                    }
+                });
+
+                // Animate process panel content on scroll
+                document.querySelectorAll('.process-panel').forEach((panel, i) => {
+                    const imgReveal = panel.querySelector('.img-reveal');
+                    if (imgReveal) {
+                        gsap.to(imgReveal, {
+                            clipPath: 'inset(0% 0 0 0)',
+                            duration: 1,
+                            ease: 'power3.out',
+                            scrollTrigger: {
+                                trigger: panel,
+                                containerAnimation: gsap.getById && undefined,
+                                start: 'left 80%',
+                                toggleActions: 'play none none reverse',
+                                horizontal: true
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Navigation background on scroll
+            const nav = document.getElementById('mainNav');
+            ScrollTrigger.create({
+                start: 80,
+                onUpdate: (self) => {
+                    if (self.direction === 1 && self.scroll() > 80) {
+                        nav.style.background = 'rgba(247,245,241,0.95)';
+                        nav.style.backdropFilter = 'blur(12px)';
+                        nav.style.borderBottom = '1px solid #D7D4CF';
+                    } else if (self.scroll() <= 80) {
+                        nav.style.background = 'transparent';
+                        nav.style.backdropFilter = 'none';
+                        nav.style.borderBottom = '1px solid transparent';
+                    }
+                }
+            });
+
+            // Mobile menu
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuLine1 = document.querySelector('.menu-line-1');
+            const menuLine2 = document.querySelector('.menu-line-2');
+            let menuOpen = false;
+
+            menuToggle.addEventListener('click', () => {
+                menuOpen = !menuOpen;
+                if (menuOpen) {
+                    mobileMenu.classList.add('open');
+                    menuLine1.style.transform = 'rotate(45deg) translateY(3.75px)';
+                    menuLine2.style.transform = 'rotate(-45deg) translateY(-3.75px)';
+                    lenis.stop();
+                } else {
+                    mobileMenu.classList.remove('open');
+                    menuLine1.style.transform = 'none';
+                    menuLine2.style.transform = 'none';
+                    lenis.start();
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuOpen = false;
+                    mobileMenu.classList.remove('open');
+                    menuLine1.style.transform = 'none';
+                    menuLine2.style.transform = 'none';
+                    lenis.start();
+                });
+            });
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(anchor.getAttribute('href'));
+                    if (target) {
+                        lenis.scrollTo(target, { offset: -96 });
+                    }
+                });
+            });
+
+            // Industry tags stagger
+            const industryTags = document.querySelectorAll('.industry-tag');
+            if (industryTags.length) {
+                gsap.to(industryTags, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.5,
+                    ease: 'power3.out',
+                    stagger: 0.04,
+                    scrollTrigger: { trigger: industryTags[0], start: 'top 88%' }
+                });
+            }
+
+            // Parallax on manufacturing image
+            const mfgImg = document.querySelector('#manufacturing .img-reveal');
+            if (mfgImg) {
+                gsap.to(mfgImg, {
+                    y: -40,
+                    scrollTrigger: {
+                        trigger: '#manufacturing',
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 1
+                    }
+                });
+            }
+
+            // Parallax on infrastructure images
+            document.querySelectorAll('#infrastructure .img-reveal > div').forEach(img => {
+                gsap.to(img, {
+                    y: -30,
+                    scrollTrigger: {
+                        trigger: '#infrastructure',
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 1
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
